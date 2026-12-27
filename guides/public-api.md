@@ -4,7 +4,7 @@
 
 ## Access
 
-This guide covers the [JavaScript and TypeScript SDK](https://github.com/Vernt-app/vernt-sdk) 0.2.0 preview and the public [OpenAPI document](https://vernt.app/api/v1/openapi.json) for API version 0.3.2. Check the [developer interface](https://vernt.app/developers) and current schema before integrating. The table lists selected response fields for the supported SDK methods.
+This guide covers the [JavaScript and TypeScript SDK](https://github.com/Vernt-app/vernt-sdk) [0.2.0](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0) and the public [OpenAPI document](https://vernt.app/api/v1/openapi.json) for API version 0.3.2. Check the [developer interface](https://vernt.app/developers) and current schema before integrating. The table lists selected response fields for the supported SDK methods.
 
 These **anonymous GET requests** require no API key or login. Use the default `baseUrl` of `https://vernt.app`. Store credentials for other APIs in server-side environment variables and exclude them from browser and Mini App bundles. Do not send bot tokens, Telegram launch data, wallet secrets or authorization headers. For a first run with no network access, follow the [offline quick start](developer-quickstart.md#offline-example).
 
@@ -76,6 +76,6 @@ export async function readCatalog() {
 
 ## Boundaries
 
-This preview covers read-only requests. Account management, API key issuance, billing, transfers, signing, automatic event delivery and complete transaction history are outside this guide. The SDK sends no telemetry. Keep identifiers and response bodies out of diagnostics. See [proposals and version changes](proposals.md) for missing capabilities.
+The SDK supports read-only requests. Account management, API key issuance, billing, transfers, signing, automatic event delivery and complete transaction history are outside this guide. The SDK sends no telemetry. Keep identifiers and response bodies out of diagnostics. See [proposals and version changes](proposals.md) for missing capabilities.
 
 [Back to all guides](../README.md#start-here)
