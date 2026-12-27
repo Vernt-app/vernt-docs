@@ -1,5 +1,7 @@
 # Public product guide
 
+[All guides](../README.md#start-here) · [Data and coverage](data-and-integrations.md) · [Public API](public-api.md)
+
 VERNT brings together information about Telegram digital collectibles and the TON ecosystem. Start at [vernt.app](https://vernt.app/) or open [@verntbot](https://t.me/verntbot).
 
 ## Gifts and collections
