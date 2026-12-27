@@ -35,22 +35,22 @@ The second row has no observed floor. Keep the gap on a chart. A drop to zero wo
 
 ## Install the SDK
 
-Use Node.js 20+ with ESM. Check the [v0.2.0 release notes](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0) for the archive checksum and verified distribution channels. In your project, install the GitHub archive directly.
+Use Node.js 20+ with ESM. In your project, install [@vernt-app/sdk 0.2.0](https://www.npmjs.com/package/@vernt-app/sdk/v/0.2.0) from npm.
 
 ```bash
-npm install --ignore-scripts https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
+npm install --save-exact @vernt-app/sdk@0.2.0
 ```
 
-Once npm is listed in the release notes, you can instead run `npm install --save-exact @vernt-app/sdk@0.2.0`. Verify the SHA-512 value from `npm view @vernt-app/sdk@0.2.0 dist.integrity` against the release notes.
+Compare `npm view @vernt-app/sdk@0.2.0 dist.integrity` with the SHA-512 in the [release notes](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0). The [GitHub archive](https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz) is identical to the npm package.
 
 ### Check the examples
 
-Download the public [examples](https://github.com/Vernt-app/vernt-examples) and install the same archive there. The download needs internet access. The tests use synthetic responses and run offline.
+Download the public [examples](https://github.com/Vernt-app/vernt-examples) and install the same version there. The download needs internet access. The tests use synthetic responses and run offline.
 
 ```bash
 git clone https://github.com/Vernt-app/vernt-examples.git
 cd vernt-examples
-npm install --ignore-scripts --no-save --package-lock=false https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
+npm install --ignore-scripts --no-save --package-lock=false @vernt-app/sdk@0.2.0
 npm run sdk:test
 ```
 
@@ -108,8 +108,8 @@ Before using a live read in an application, add [error handling and request limi
 
 | Symptom | What to check |
 | --- | --- |
-| `ERR_MODULE_NOT_FOUND` or an import syntax error | Use Node.js 20+, save JavaScript as `.mjs` and install the archive in the project containing the file. |
-| npm returns 404 | Check the distribution channels listed for that version. Use the exact GitHub archive URL above if the registry package is unavailable. |
+| `ERR_MODULE_NOT_FOUND` or an import syntax error | Use Node.js 20+, save JavaScript as `.mjs` and install the SDK in the project containing the file. |
+| npm returns 404 | Check the package name, version and registry with `npm config get registry`. If needed, use `npm install --ignore-scripts <archive-url>` with the GitHub archive linked above. |
 | Empty page or unknown price | Start at page 1. Check the observation time, collection and source before interpreting missing values. |
 | HTTP 404 for a slug | Use a slug returned by the relevant catalog or market source. Their coverage differs. |
 | HTTP 429 or a timeout | Stop the current request loop. Follow [retry guidance](public-api.md#errors-and-retries) before scheduling another read. |
