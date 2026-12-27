@@ -1,13 +1,13 @@
 # VERNT developer ecosystem roadmap
 
-**Status: early public developer preview.** This roadmap describes intentions, not release dates or guarantees. The current public interface is the authority for supported endpoints.
+**SDK 0.2.0** This roadmap describes intentions, not release dates or guarantees. The current public interface is the authority for supported endpoints.
 
 | Area | Currently available | Next steps |
 | --- | --- | --- |
-| JavaScript / TypeScript SDK | [Preview guide](guides/developer-quickstart.md) for read-only access and local package installation | Verify packaged releases against the public schema and matching examples |
+| JavaScript / TypeScript SDK | [SDK guide](guides/developer-quickstart.md#install-the-sdk) for installation and read-only access | Verify packaged releases against the public schema and matching examples |
 | Documentation | [Supported reads](guides/public-api.md), [provenance](guides/data-and-integrations.md) and [multilingual onboarding](README.md#quick-start-in-four-languages) | Review [proposals](guides/proposals.md) before documenting new capabilities |
-| Examples | [Runnable recipes](https://github.com/Vernt-app/vernt-examples) for a watchlist, backoff, Telegram and a market table | Verify the examples against the first registry package |
-| Release quality | Offline documentation checks and MIT-licensed public source | Publish a tested preview release, package documentation and reproducible checks |
+| Examples | [Runnable recipes](https://github.com/Vernt-app/vernt-examples) for a watchlist, backoff, Telegram and a market table | Test the examples against each verified release archive |
+| Release quality | Offline documentation checks and MIT-licensed public source | Check distribution integrity and installation instructions for each version |
 
 ## Follow or contribute
 

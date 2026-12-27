@@ -24,7 +24,7 @@
 
 ## Scope
 
-This is independently authored public documentation. It does not expose private architecture, database tables, infrastructure, deployment procedures, credentials or production source code. The SDK is an early preview. The website's developer interface is authoritative for currently supported API contracts.
+This is independently authored public documentation. It does not expose private architecture, database tables, infrastructure, deployment procedures, credentials or production source code. [Install the SDK](guides/developer-quickstart.md#install-the-sdk) on Node.js 20 or newer. The website's developer interface is authoritative for currently supported API contracts.
 
 ## Contribute
 
@@ -37,7 +37,7 @@ Report inaccuracies in Issues and propose improvements via pull requests. Use fi
 | Resource | Purpose |
 | --- | --- |
 | [Developer interface](https://vernt.app/developers) | Current public API contracts and access requirements |
-| [SDK](https://github.com/Vernt-app/vernt-sdk) | JavaScript and TypeScript preview |
+| [SDK](https://github.com/Vernt-app/vernt-sdk) | JavaScript and TypeScript SDK 0.2.0 |
 | [Examples](https://github.com/Vernt-app/vernt-examples) | Runnable offline demonstrations |
 | [OpenAPI document](https://vernt.app/api/v1/openapi.json) | Machine-readable public schema |
 

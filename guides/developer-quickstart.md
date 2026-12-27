@@ -1,6 +1,6 @@
 # Developer quick start
 
-[All guides](../README.md#start-here) · [Offline example](#offline-example) · [Install the preview](#install-the-preview) · [JavaScript](#javascript) · [TypeScript](#typescript) · [Troubleshooting](#troubleshooting)
+[All guides](../README.md#start-here) · [Offline example](#offline-example) · [Install the SDK](#install-the-sdk) · [JavaScript](#javascript) · [TypeScript](#typescript) · [Troubleshooting](#troubleshooting)
 
 Start with Node.js 20 or newer. The first example works without an account, API key, package install or internet connection. Only the TypeScript example below calls the public API.
 
@@ -33,22 +33,28 @@ Expected output
 
 The second row has no observed floor. Keep the gap on a chart. A drop to zero would tell a different story. See [market data and provenance](data-and-integrations.md#reading-a-price).
 
-## Install the preview
+## Install the SDK
 
-Use the [SDK](https://github.com/Vernt-app/vernt-sdk) **0.2.0** preview and [examples](https://github.com/Vernt-app/vernt-examples) side by side. These commands use the local npm archive without assuming that a registry release exists. Cloning requires internet access. Use matching revisions of both repositories. If `npm pkg get version` prints a different version, switch to a revision of the SDK that provides 0.2.0 before packing.
+Use Node.js 20+ with ESM. Check the [v0.2.0 release notes](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0) for the archive checksum and verified distribution channels. In your project, install the GitHub archive directly.
 
 ```bash
-git clone https://github.com/Vernt-app/vernt-sdk.git
+npm install --ignore-scripts https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
+```
+
+Once npm is listed in the release notes, you can instead run `npm install --save-exact @vernt-app/sdk@0.2.0`. Verify the SHA-512 value from `npm view @vernt-app/sdk@0.2.0 dist.integrity` against the release notes.
+
+### Check the examples
+
+Download the public [examples](https://github.com/Vernt-app/vernt-examples) and install the same archive there. The download needs internet access. The tests use synthetic responses and run offline.
+
+```bash
 git clone https://github.com/Vernt-app/vernt-examples.git
-cd vernt-sdk
-npm pkg get version
-npm pack
-cd ../vernt-examples
-npm install --no-save --package-lock=false ../vernt-sdk/vernt-app-sdk-0.2.0.tgz
+cd vernt-examples
+npm install --ignore-scripts --no-save --package-lock=false https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
 npm run sdk:test
 ```
 
-The SDK test uses a local response. For a project you intend to keep, run `npm install ../vernt-sdk/vernt-app-sdk-0.2.0.tgz` from that project and adjust the path as needed. Keep the archive available for reproducible installs. For the standalone synthetic demos, run `npm test` and `npm run demo` in `vernt-examples`. Explore `npm run bot`, `npm run mini-app`, `npm run watchlist` and `npm run rate-limit` there too.
+Run `npm test` and `npm run demo` to try the standalone examples. Explore `npm run bot`, `npm run mini-app`, `npm run watchlist` and `npm run rate-limit` there too.
 
 ## JavaScript
 
@@ -103,7 +109,7 @@ Before using a live read in an application, add [error handling and request limi
 | Symptom | What to check |
 | --- | --- |
 | `ERR_MODULE_NOT_FOUND` or an import syntax error | Use Node.js 20+, save JavaScript as `.mjs` and install the archive in the project containing the file. |
-| npm cannot find the archive | Check the version, the filename printed by `npm pack` and the relative path from the consuming directory. Match the examples to that SDK version. |
+| npm returns 404 | Check the distribution channels listed for that version. Use the exact GitHub archive URL above if the registry package is unavailable. |
 | Empty page or unknown price | Start at page 1. Check the observation time, collection and source before interpreting missing values. |
 | HTTP 404 for a slug | Use a slug returned by the relevant catalog or market source. Their coverage differs. |
 | HTTP 429 or a timeout | Stop the current request loop. Follow [retry guidance](public-api.md#errors-and-retries) before scheduling another read. |
